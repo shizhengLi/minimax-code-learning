@@ -13,7 +13,7 @@
 
 ## 博客目录
 
-| 顺序及计划文件 | 源码阅读与原理 | 面试怎样往深处问 |
+| 篇目 | 源码阅读与原理 | 面试怎样往深处问 |
 | --- | --- | --- |
 | [01 · 从入口看架构](./notes/01-runtime-overview.md) | 跟踪 TUI、Headless 和 ACP 怎样复用本地运行时，标出应用层、服务层与 harness 的职责 | 一次输入经过哪些组件？为什么要把客户端事件与内部执行状态解耦？ |
 | [02 · 一次 Turn 怎样跑完](./notes/02-agent-loop.md) | 阅读请求组装、流式输出、工具调用、终止、取消和用户追加指令 | tool call 与 tool result 怎样配对？连接断开时，哪一步可以重试，哪一步要先确认副作用？ |
@@ -25,10 +25,10 @@
 | [08 · 从 SQLite 延伸到数据库](./notes/08-storage-and-indexes.md) | 用 Bunny 账本、会话索引和 schema migration 练习联合索引、覆盖索引、事务、WAL 与快照隔离，再对照 PostgreSQL MVCC | 给活跃约束列表建什么索引？怎么读 `EXPLAIN QUERY PLAN`？网络服务多写者时如何选型和迁移？ |
 | [09 · 缓存穿透、击穿与一致性](./notes/09-caching.md) | 从模型前缀缓存延伸到设计题里的会话详情缓存，比较 cache-aside、负缓存、Bloom filter、请求合并与 TTL 抖动 | 查不存在的 ID、热点过期、大批 key 同时失效分别是什么问题？各自如何验证缓解效果？ |
 | [10 · Bunny 与多 Agent](./notes/10-bunny-and-multi-agent.md) | 读 Spaces、Assignments、工作账本、交接摘要和交付物，比较协调器与 worker 的模型预算与工作区隔离 | 为什么只回传结构化报告？worker 失联、重复交付或同时修改同一文件时，谁负责验收和恢复？ |
-| `11-codex-claude-mimo.md` · 四种 Coding Agent 对读 | 用同一个长任务对照入口、工具、压缩、恢复、记忆和费用，记录实现与公开行为的证据 | 给定模型、预算和任务类型，哪种设计值得借鉴？什么证据能支撑判断？ |
-| `12-evaluation-and-observability.md` · 评测与可观测性 | 复盘报告的 Token、Attention、Leverage 指标，设计 mock provider、轨迹回放、成对消融与故障注入 | 压缩省钱但完成率变差怎么办？如何同时量化通过率、每成功任务成本、人类干预和 P95 延迟？ |
-| `13-design-minimax-code.md` · 从零设计一个 MiniMax Code | 从单机可恢复 CLI 扩展到 IDE、CI 和团队版，逐步引入队列、状态存储、隔离执行、制品与配额 | 先画哪些模块？哪些状态必须可靠落盘？在哪里加幂等、背压和审计，为什么？ |
-| `14-interview-drills.md` · 递进式面试题与答案 | 汇总源码定位题、基础题、故障分析题和开放设计题，附口述答案及追问 | 能否用一次具体运行解释证据、取舍和失败恢复？ |
+| [11 · 四种 Coding Agent 对读](./notes/11-codex-claude-mimo.md) | 用同一个长任务对照入口、工具、压缩、恢复、记忆和费用，记录实现与公开行为的证据 | 给定模型、预算和任务类型，哪种设计值得借鉴？什么证据能支撑判断？ |
+| [12 · 评测与可观测性](./notes/12-evaluation-and-observability.md) | 复盘报告的 Token、Attention、Leverage 指标，设计 mock provider、轨迹回放、成对消融与故障注入 | 压缩省钱但完成率变差怎么办？如何同时量化通过率、每成功任务成本、人类干预和 P95 延迟？ |
+| [13 · 从零设计一个 MiniMax Code](./notes/13-design-minimax-code.md) | 从单机可恢复 CLI 扩展到 IDE、CI 和团队版，逐步引入队列、状态存储、隔离执行、制品与配额 | 先画哪些模块？哪些状态必须可靠落盘？在哪里加幂等、背压和审计，为什么？ |
+| [14 · 递进式面试题与答案](./notes/14-interview-drills.md) | 汇总源码定位题、基础题、故障分析题和开放设计题，附口述答案及追问 | 能否用一次具体运行解释证据、取舍和失败恢复？ |
 
 每篇按「复现一个现象 → 跟一段源码 → 用测试或日志验证 → 对读 Codex → 回答递进追问」展开。面试题从概念和源码定位开始，再加入并发、失败和规模变化。架构部分可用原理图，图片统一放在根目录的 `assets/`，由 README 或 `notes/` 使用相对路径引用。
 
