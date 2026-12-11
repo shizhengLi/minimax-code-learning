@@ -2,7 +2,7 @@
 
 用一个贯穿全系列的任务读源码：「在陌生仓库定位一个失败的测试，修复它，运行验证，并在中断后继续。」先读懂 `mcode` 怎样完成一次模型调用和工具执行，再追问任务跑到几百步时，系统怎样控制上下文、保存工作状态、减少 token 开销，以及怎样用测试证明这些设计有效。
 
-本页是后续 `notes/` 系列的写作目录。MiniMax Code 以本地 [v0.8.5 源码](./minimax-code/README_ZH.md) 的 [`eccd4e0` 快照](https://github.com/MiniMax-AI/minimax-code/tree/eccd4e06eef3dac11878fecdc33c034ef215b9f3) 为基准。Codex 以开源 Rust 运行时的 [`a68d001` 快照](https://github.com/openai/codex/tree/a68d0012f437afaee6e69b76f502a746cb943a36) 为对读基准。MiMo Code 参考官方长任务设计文章与 [`044040f` 快照](https://github.com/XiaomiMiMo/MiMo-Code/tree/044040f973cdcfbc0dc56ca89e68e1930e305ddc)，Claude Code 参考 Anthropic 的公开文档与工程博客。后续文章会标明结论依据的提交、配置与运行条件，论文实验和设计题中的扩展方案会注明适用范围。
+本页是 `notes/` 系列的阅读目录。MiniMax Code 以本地 [v0.8.5 源码](./minimax-code/README_ZH.md) 的 [`eccd4e0` 快照](https://github.com/MiniMax-AI/minimax-code/tree/eccd4e06eef3dac11878fecdc33c034ef215b9f3) 为基准。Codex 以开源 Rust 运行时的 [`a68d001` 快照](https://github.com/openai/codex/tree/a68d0012f437afaee6e69b76f502a746cb943a36) 为对读基准。MiMo Code 参考官方长任务设计文章与 [`044040f` 快照](https://github.com/XiaomiMiMo/MiMo-Code/tree/044040f973cdcfbc0dc56ca89e68e1930e305ddc)，Claude Code 参考 Anthropic 的公开文档与工程博客。后续文章会标明结论依据的提交、配置与运行条件，论文实验和设计题中的扩展方案会注明适用范围。
 
 ## 先理解 MiniMax Code 在做什么
 
@@ -15,8 +15,8 @@
 
 | 顺序及计划文件 | 源码阅读与原理 | 面试怎样往深处问 |
 | --- | --- | --- |
-| `01-runtime-overview.md` · 从入口看架构 | 跟踪 TUI、Headless 和 ACP 怎样复用本地运行时，标出应用层、服务层与 harness 的职责 | 一次输入经过哪些组件？为什么要把客户端事件与内部执行状态解耦？ |
-| `02-agent-loop.md` · 一次 Turn 怎样跑完 | 阅读请求组装、流式输出、工具调用、终止、取消和用户追加指令 | tool call 与 tool result 怎样配对？连接断开时，哪一步可以重试，哪一步要先确认副作用？ |
+| [01 · 从入口看架构](./notes/01-runtime-overview.md) | 跟踪 TUI、Headless 和 ACP 怎样复用本地运行时，标出应用层、服务层与 harness 的职责 | 一次输入经过哪些组件？为什么要把客户端事件与内部执行状态解耦？ |
+| [02 · 一次 Turn 怎样跑完](./notes/02-agent-loop.md) | 阅读请求组装、流式输出、工具调用、终止、取消和用户追加指令 | tool call 与 tool result 怎样配对？连接断开时，哪一步可以重试，哪一步要先确认副作用？ |
 | `03-tools-and-permissions.md` · 工具、MCP 与执行边界 | 读工具注册、参数校验、审批、宿主工具与 OS 沙箱，讨论读写能力和工作目录的约束 | 模型给出运行命令后谁有权执行？用户取消审批后，排队的调用怎样结束？ |
 | `04-model-providers.md` · 模型适配与流式恢复 | 对照 BYOK 的多个协议，追踪消息转换、usage 归一化、429、超时及流中断 | 统一模型接口要保留哪些协议差异？拿到半截工具参数后怎样恢复？ |
 | `05-context-compaction.md` · 上下文压缩 | 从 token 估算、输出预留和触发阈值读到 checkpoint、最近消息、工具配对与历史恢复，再与 Bunny 分段压缩对照 | 为什么不能等窗口填满再压？摘要失败、过期或丢了约束怎么办？怎样测试压缩后仍能完成任务？ |
