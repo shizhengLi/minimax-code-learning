@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="468" viewBox="0 0 960 468" role="img" aria-labelledby="title desc">
+  <title id="title">MiniMax Code 设计方案的组件关系</title>
+  <desc id="desc">客户端经同一应用接口进入 Session 与 Turn 服务。服务调用 Agent Loop，由它组装上下文并调用模型适配器和受控的工具执行器。会话事件、制品和工作区由各自的模块维护。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#496482"/>
+    </marker>
+  </defs>
+  <rect width="960" height="468" rx="20" fill="#f4f7fb"/>
+  <g fill="none" stroke="#496482" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M 480 86 V 114"/>
+    <path d="M 480 184 V 218"/>
+    <path d="M 360 150 H 155 V 220"/>
+    <path d="M 600 150 H 805 V 220"/>
+    <path d="M 355 261 H 282"/>
+    <path d="M 605 261 H 678"/>
+    <path d="M 480 305 V 362"/>
+    <path d="M 805 302 V 362"/>
+  </g>
+  <g stroke-width="1.5">
+    <rect x="360" y="24" width="240" height="62" rx="11" fill="#fff" stroke="#a4b8ce"/>
+    <rect x="360" y="114" width="240" height="70" rx="11" fill="#dcecff" stroke="#6a94c0"/>
+    <rect x="355" y="218" width="250" height="87" rx="11" fill="#dcecff" stroke="#6a94c0"/>
+    <rect x="30" y="220" width="250" height="82" rx="11" fill="#fff" stroke="#a4b8ce"/>
+    <rect x="680" y="220" width="250" height="82" rx="11" fill="#e3f4ec" stroke="#75a994"/>
+    <rect x="355" y="362" width="250" height="76" rx="11" fill="#fff" stroke="#a4b8ce"/>
+    <rect x="680" y="362" width="250" height="76" rx="11" fill="#e3f4ec" stroke="#75a994"/>
+  </g>
+  <g font-family="Noto Sans CJK SC, Noto Sans SC, Microsoft YaHei, PingFang SC, sans-serif" text-anchor="middle" fill="#142d46">
+    <g font-size="21" font-weight="700">
+      <text x="480" y="63">TUI / IDE / CI</text>
+      <text x="480" y="144">Session / Turn 服务</text>
+      <text x="480" y="253">Agent Loop</text>
+      <text x="155" y="255">状态与事件存储</text>
+      <text x="805" y="255">工具执行器</text>
+      <text x="480" y="395">模型适配器</text>
+      <text x="805" y="395">工作区与制品</text>
+    </g>
+    <g font-size="15" fill="#2b4a65">
+      <text x="480" y="169">受理、取消、会话恢复</text>
+      <text x="709" y="139">审批与取消</text>
+      <text x="480" y="281">上下文组装、工具批次、压缩</text>
+      <text x="155" y="280">SQLite、提交记录、事件游标</text>
+      <text x="805" y="280">权限决策、审批、资源隔离</text>
+      <text x="480" y="420">协议转换、流式返回、用量</text>
+      <text x="805" y="420">补丁、测试日志、内容校验</text>
+    </g>
+  </g>
+</svg>

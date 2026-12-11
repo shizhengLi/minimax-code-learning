@@ -1,6 +1,6 @@
 # 13 从零设计一个 MiniMax Code：从本地 CLI 到团队版
 
-[系列目录](../README.md) · [上一篇：评测与可观测性](./12-evaluation-and-observability.md) · [下一篇：递进式面试题与答案](./14-interview-drills.md)
+[系列目录](../README.md) · [上一篇：评测与可观测性](./12-evaluation-and-observability.md) · [下一篇：递进式面试题与答案](./14-interview-drills.md) · [详细设计与源码对照](./13a-design-minimax-code-in-depth.md)
 
 题目是设计一个本地优先的 Coding Agent。它能在授权仓库中读文件、应用补丁和运行测试，可显示进度，遇到长上下文和进程退出时能接着工作。后续接入 IDE、CI 和团队执行环境。本篇提出的是面试方案，源码引用用于对照可借鉴的模块。 [MiniMax 公开架构](../minimax-code/docs/architecture.md) · [Codex App Server 工程文章](https://openai.com/index/unlocking-the-codex-harness/)
 
