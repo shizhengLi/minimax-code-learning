@@ -20,11 +20,11 @@
 | [03 · 工具、MCP 与执行边界](./notes/03-tools-and-permissions.md) | 读工具注册、参数校验、审批、宿主工具与 OS 沙箱，讨论读写能力和工作目录的约束 | 模型给出运行命令后谁有权执行？用户取消审批后，排队的调用怎样结束？ |
 | [04 · 模型适配与流式恢复](./notes/04-model-providers.md) | 对照 BYOK 的多个协议，追踪消息转换、usage 归一化、429、超时及流中断 | 统一模型接口要保留哪些协议差异？拿到半截工具参数后怎样恢复？ |
 | [05 · 上下文压缩](./notes/05-context-compaction.md) | 从 token 估算、输出预留和触发阈值读到 checkpoint、最近消息、工具配对与历史恢复，再与 Bunny 分段压缩对照 | 为什么不能等窗口填满再压？摘要失败、过期或丢了约束怎么办？怎样测试压缩后仍能完成任务？ |
-| `06-memory-and-retrieval.md` · Memory 怎样构建 | 从 turn observer 跟到捕获、整合、文件发布、召回与治理，区分历史、摘要、项目记忆和工作账本 | 什么值得跨会话保留？如何做来源追溯、作用域隔离、过期、纠错与删除？词法检索和向量检索怎样选？ |
-| `07-token-efficiency.md` · 如何少用 token | 对照输出裁剪、PTC、工具按需披露、固定请求前缀和用量统计，阅读 `store` / `load` 的作用域 | 哪些改动减少输入规模，哪些提高缓存命中？批量工具调用何时反而增加模型往返？ |
-| `08-storage-and-indexes.md` · 从 SQLite 延伸到数据库 | 用 Bunny 账本、会话索引和 schema migration 练习联合索引、覆盖索引、事务、WAL 与快照隔离，再对照 PostgreSQL MVCC | 给活跃约束列表建什么索引？怎么读 `EXPLAIN QUERY PLAN`？网络服务多写者时如何选型和迁移？ |
-| `09-caching.md` · 缓存穿透、击穿与一致性 | 从模型前缀缓存延伸到设计题里的会话详情缓存，比较 cache-aside、负缓存、Bloom filter、请求合并与 TTL 抖动 | 查不存在的 ID、热点过期、大批 key 同时失效分别是什么问题？各自如何验证缓解效果？ |
-| `10-bunny-and-multi-agent.md` · Bunny 与多 Agent | 读 Spaces、Assignments、工作账本、交接摘要和交付物，比较协调器与 worker 的模型预算与工作区隔离 | 为什么只回传结构化报告？worker 失联、重复交付或同时修改同一文件时，谁负责验收和恢复？ |
+| [06 · Memory 怎样构建](./notes/06-memory-and-retrieval.md) | 从 turn observer 跟到捕获、整合、文件发布、召回与治理，区分历史、摘要、项目记忆和工作账本 | 什么值得跨会话保留？如何做来源追溯、作用域隔离、过期、纠错与删除？词法检索和向量检索怎样选？ |
+| [07 · 如何少用 token](./notes/07-token-efficiency.md) | 对照输出裁剪、PTC、工具按需披露、固定请求前缀和用量统计，阅读 `store` / `load` 的作用域 | 哪些改动减少输入规模，哪些提高缓存命中？批量工具调用何时反而增加模型往返？ |
+| [08 · 从 SQLite 延伸到数据库](./notes/08-storage-and-indexes.md) | 用 Bunny 账本、会话索引和 schema migration 练习联合索引、覆盖索引、事务、WAL 与快照隔离，再对照 PostgreSQL MVCC | 给活跃约束列表建什么索引？怎么读 `EXPLAIN QUERY PLAN`？网络服务多写者时如何选型和迁移？ |
+| [09 · 缓存穿透、击穿与一致性](./notes/09-caching.md) | 从模型前缀缓存延伸到设计题里的会话详情缓存，比较 cache-aside、负缓存、Bloom filter、请求合并与 TTL 抖动 | 查不存在的 ID、热点过期、大批 key 同时失效分别是什么问题？各自如何验证缓解效果？ |
+| [10 · Bunny 与多 Agent](./notes/10-bunny-and-multi-agent.md) | 读 Spaces、Assignments、工作账本、交接摘要和交付物，比较协调器与 worker 的模型预算与工作区隔离 | 为什么只回传结构化报告？worker 失联、重复交付或同时修改同一文件时，谁负责验收和恢复？ |
 | `11-codex-claude-mimo.md` · 四种 Coding Agent 对读 | 用同一个长任务对照入口、工具、压缩、恢复、记忆和费用，记录实现与公开行为的证据 | 给定模型、预算和任务类型，哪种设计值得借鉴？什么证据能支撑判断？ |
 | `12-evaluation-and-observability.md` · 评测与可观测性 | 复盘报告的 Token、Attention、Leverage 指标，设计 mock provider、轨迹回放、成对消融与故障注入 | 压缩省钱但完成率变差怎么办？如何同时量化通过率、每成功任务成本、人类干预和 P95 延迟？ |
 | `13-design-minimax-code.md` · 从零设计一个 MiniMax Code | 从单机可恢复 CLI 扩展到 IDE、CI 和团队版，逐步引入队列、状态存储、隔离执行、制品与配额 | 先画哪些模块？哪些状态必须可靠落盘？在哪里加幂等、背压和审计，为什么？ |
