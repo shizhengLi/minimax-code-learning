@@ -1,0 +1,27 @@
+{
+  "name": "@minimax-ai/code-acp",
+  "version": "0.0.0-dev",
+  "description": "Zero-dependency Agent Client Protocol (ACP) launcher for MiniMax Code. Reuses an installed `mcode` or bootstraps `@minimax-ai/code` into an isolated user cache while answering ACP `initialize` immediately.",
+  "type": "module",
+  "bin": {
+    "code-acp": "acp.js"
+  },
+  "files": [
+    "acp.js",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.19 <23 || >=24 <27"
+  },
+  "license": "MIT",
+  "homepage": "https://agent.minimax.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MiniMax-AI/minimax-code.git"
+  },
+  "keywords": [
+    "minimax",
+    "acp",
+    "agent-client-protocol"
+  ]
+}

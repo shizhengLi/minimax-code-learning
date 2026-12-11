@@ -1,0 +1,139 @@
+{
+  "name": "@mavis/agent-tools",
+  "version": "0.2.1",
+  "description": "Platform-owned runtime tool definitions and helpers for Mavis hosts.",
+  "type": "module",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "import": "./dist/index.js"
+    },
+    "./desktop": {
+      "types": "./src/desktop/index.ts",
+      "import": "./dist/desktop/index.js"
+    },
+    "./desktop/subagent-roles": {
+      "types": "./src/desktop/subagent-roles.ts",
+      "import": "./dist/desktop/subagent-roles.js"
+    },
+    "./desktop/managed-routing": {
+      "types": "./src/desktop/managed-routing.ts",
+      "import": "./dist/desktop/managed-routing.js"
+    },
+    "./read-contract": {
+      "types": "./src/shared/read-contract.ts",
+      "import": "./dist/shared/read-contract.js"
+    },
+    "./plugin-hooks": {
+      "types": "./src/plugin-hooks/index.ts",
+      "import": "./dist/plugin-hooks/index.js"
+    },
+    "./matrix": {
+      "types": "./dist/cloud/matrix-tools/index.d.ts",
+      "import": "./dist/cloud/matrix-tools/index.js"
+    },
+    "./core-tools": {
+      "types": "./src/core-tools/index.ts",
+      "import": "./dist/core-tools/index.js"
+    },
+    "./desktop/matrix-client": {
+      "types": "./src/desktop/matrix-client.ts",
+      "import": "./dist/desktop/matrix-client.js"
+    },
+    "./ask-user": {
+      "types": "./src/ask-user/index.ts",
+      "import": "./dist/ask-user/index.js"
+    },
+    "./mcp-disclosure": {
+      "types": "./src/mcp-disclosure/mcp-disclosure.ts",
+      "import": "./dist/mcp-disclosure/mcp-disclosure.js"
+    },
+    "./skill-catalog-window": {
+      "types": "./src/skill-catalog-window/index.ts",
+      "import": "./dist/skill-catalog-window/index.js"
+    },
+    "./multimodal-attachments": {
+      "types": "./src/shared/multimodal-attachments.ts",
+      "import": "./dist/shared/multimodal-attachments.js"
+    },
+    "./ptc": {
+      "types": "./src/ptc/index.ts",
+      "import": "./dist/ptc/index.js"
+    },
+    "./tool-policy": {
+      "types": "./src/tool-policy/index.ts",
+      "import": "./dist/tool-policy/index.js"
+    },
+    "./shell-quote": {
+      "types": "./src/shared/shell-quote.ts",
+      "import": "./dist/shared/shell-quote.js"
+    },
+    "./plugin-hooks/vendor-tool-response": {
+      "types": "./src/plugin-hooks/vendor-tool-response.ts",
+      "import": "./dist/plugin-hooks/vendor-tool-response.js"
+    },
+    "./ptc-script": {
+      "types": "./src/ptc-script/index.ts",
+      "import": "./dist/ptc-script/index.js"
+    },
+    "./desktop/space-drive-backend": {
+      "types": "./src/desktop/space-drive-backend.ts",
+      "import": "./dist/desktop/space-drive-backend.js"
+    },
+    "./desktop/matrix-mcp-stdio": {
+      "types": "./src/desktop/matrix-mcp-stdio.ts",
+      "import": "./dist/desktop/matrix-mcp-stdio.js"
+    },
+    "./cron": {
+      "types": "./src/cron/tool-defs.ts",
+      "import": "./dist/cron/tool-defs.js"
+    },
+    "./space": {
+      "types": "./src/space/index.ts",
+      "import": "./dist/space/index.js"
+    },
+    "./send-to-user": {
+      "types": "./src/send-to-user/index.ts",
+      "import": "./dist/send-to-user/index.js"
+    },
+    "./namespaced-tools": {
+      "types": "./src/namespaced-tools/index.ts",
+      "import": "./dist/namespaced-tools/index.js"
+    }
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "workspace:*",
+    "@earendil-works/pi-coding-agent": "workspace:*",
+    "@mavis/agent-core": "workspace:^",
+    "@mavis/plugin-hooks": "workspace:^",
+    "@mavis/background-task": "workspace:^",
+    "@mavis/context-manager": "workspace:^",
+    "@mavis/protocol": "workspace:^",
+    "@mavis/shared": "workspace:^",
+    "@mavis/system-reminder": "workspace:^",
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@sinclair/typebox": "^0.34.0",
+    "@vscode/ripgrep": "1.18.0",
+    "diff": "8.0.4",
+    "jszip": "^3.10.1",
+    "js-yaml": "^4",
+    "minimatch": "10.2.6",
+    "shell-quote": "^1.8.1",
+    "tar": "^7.5.22",
+    "undici": "^8.10.2",
+    "unpdf": "^1.6.2",
+    "zod": "^3",
+    "@earendil-works/pi-ai": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4",
+    "@types/node": "^20",
+    "@types/shell-quote": "^1.7.5",
+    "typescript": "^5",
+    "vitest": "^2",
+    "@mavis/protocol": "workspace:*"
+  },
+  "private": true,
+  "license": "MIT"
+}
