@@ -1,6 +1,6 @@
 # 02 一次 Turn 怎样跑完：从模型流到工具结果
 
-[系列目录](../README.md) · [上一篇：从入口看架构](./01-runtime-overview.md)
+[系列目录](../README.md) · [上一篇：从入口看架构](./01-runtime-overview.md) · [下一篇：工具、MCP 与执行边界](./03-tools-and-permissions.md)
 
 本文基于 MiniMax Code v0.8.5（`eccd4e0`）和 Codex（`a68d001`）。继续用修复 `clamp` 的任务追一轮。第一遍只跟普通本地会话，注意 MiniMax 产品层的 Turn 可以包含 Pi 循环的多次 `turn_start` / `turn_end`。两者的计数单位不同。
 
